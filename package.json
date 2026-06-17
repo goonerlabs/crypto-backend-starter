@@ -1,6 +1,7 @@
 {
   "name": "@goonerlabs/crypto-backend-starter",
   "version": "0.1.0",
+  "private": true,
   "description": "A multi-chain wallet-auth backend starter — Sign-In With Wallet (EVM + Algorand) to JWT, on Express + TypeScript. Clean structure with idempotent-mint and drain-resistant-airdrop extension points.",
   "keywords": [
     "boilerplate",
