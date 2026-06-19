@@ -12,6 +12,15 @@ if (typeof loadEnvFile === 'function') {
   }
 }
 
+// Last-resort guards so a stray async rejection can't take the process down
+// silently. Fix the source first; these keep a long-running server alive.
+process.on('unhandledRejection', (reason) => {
+  console.error('[unhandledRejection]', reason);
+});
+process.on('uncaughtException', (err) => {
+  console.error('[uncaughtException]', err);
+});
+
 const config = loadConfig();
 const app = createApp(config);
 
