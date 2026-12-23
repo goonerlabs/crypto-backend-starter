@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import type { Chain } from './verify.js';
+import { isChain, type Chain } from './chains.js';
 
 // Pin the algorithm and bind issuer/audience so a token can't be forged with
 // `alg:none`/HS-vs-RS confusion or replayed from another service sharing the secret.
@@ -30,13 +30,9 @@ export function verifyToken(token: string, secret: string): SessionClaims | null
       audience: AUDIENCE,
     });
     if (typeof decoded === 'string') return null;
-    const sub = (decoded as { sub?: unknown }).sub;
-    const chain = (decoded as { chain?: unknown }).chain;
-    if (typeof sub !== 'string' || (chain !== 'evm' && chain !== 'algorand')) {
-      return null;
-    }
-    return { sub, chain };
+    const { sub, chain } = decoded;
+    return typeof sub === 'string' && isChain(chain) ? { sub, chain } : null;
   } catch {
-    return null;
+    return null; // forged, expired or malformed
   }
 }

@@ -24,12 +24,13 @@ export function exampleRouter(config: Config): Router {
   // POST /airdrop/claim — drain-resistant claim limiting.
   //   import { createClaimGuard } from '@goonerlabs/claim-guard';
   //   const guard = createClaimGuard({ cooldownMs, maxPerWindow, windowMs, pool: { total } });
-  //   const decision = await guard.check(req.session!.sub);
+  //   const decision = await guard.claim(req.session!.sub, { amount });
   //   if (!decision.allowed) return res.status(429).json(decision);
+  //   Then pay. If the payout surely failed: await guard.release(req.session!.sub, { amount });
   router.post('/airdrop/claim', requireAuth(config.JWT_SECRET), (req, res) => {
     res.status(501).json({
       error: 'not implemented',
-      hint: 'gate with @goonerlabs/claim-guard, then record() after the payout succeeds',
+      hint: 'reserve with claim() of @goonerlabs/claim-guard, then release() if the payout fails',
     });
   });
 

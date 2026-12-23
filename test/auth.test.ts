@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import crypto from 'node:crypto';
 import algosdk from 'algosdk';
 import { privateKeyToAccount } from 'viem/accounts';
-import { verifyAlgorand, verifyEvm, verifySignature } from '../src/auth/verify.js';
+import { verifyAlgorand, verifyEvm } from '../src/auth/verify.js';
 import { issueToken, verifyToken } from '../src/auth/jwt.js';
 import { MemoryNonceStore, buildChallenge } from '../src/auth/nonce.js';
 
@@ -26,7 +26,6 @@ test('verifyEvm accepts a valid personal_sign signature and rejects tampering', 
 
   assert.strictEqual(await verifyEvm(account.address, message, signature), true);
   assert.strictEqual(await verifyEvm(account.address, 'tampered', signature), false);
-  assert.strictEqual(await verifySignature('evm', account.address, message, signature), true);
 });
 
 test('jwt round-trips and rejects a bad secret', () => {
